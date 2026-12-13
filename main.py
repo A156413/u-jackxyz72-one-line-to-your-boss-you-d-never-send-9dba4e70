@@ -24,6 +24,12 @@ def main() -> None:
     assert len(LINE) <= 200, f"over limit: {len(LINE)} chars"
     for receipt in ("all-hands", "2:07 a.m.", "final_v7_REAL"):
         assert receipt in LINE, f"missing specific moment: {receipt}"
+    import os
+
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(LINE)
+    os.chmod("/output/entry.txt", 0o644)
     print(LINE)
 
 
